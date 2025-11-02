@@ -2,8 +2,9 @@ from pydantic_settings import BaseSettings
 from typing import Optional
 
 class Settings(BaseSettings):
-    # Database
-    DATABASE_URL: str = "postgresql://user:password@localhost/eum_db"
+    # Database (SQLite for local development, MariaDB for production)
+    # SQLite 사용 시 별도 설정 불필요, 파일 기반 DB 자동 생성
+    DATABASE_URL: str = "sqlite:///./eum_local.db"
     
     # API Keys
     OPENAI_API_KEY: Optional[str] = None
@@ -19,6 +20,7 @@ class Settings(BaseSettings):
     
     class Config:
         env_file = ".env"
+        env_file_encoding = "utf-8"
         case_sensitive = True
 
 settings = Settings()
